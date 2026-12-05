@@ -13,5 +13,9 @@ public interface IProjectService
 
     Task UpdateMenuAsync(UpdateNavModel input);
 
-    Task<List<ProjectModel>> GetUIAndMenusAsync();
+    /// <summary>
+    /// 获取 UI 应用及菜单
+    /// </summary>
+    /// <param name="clientId">可选，指定后按全局导航可见性配置过滤对该 client 不可见的应用</param>
+    Task<List<ProjectModel>> GetUIAndMenusAsync(string? clientId = null);
 }

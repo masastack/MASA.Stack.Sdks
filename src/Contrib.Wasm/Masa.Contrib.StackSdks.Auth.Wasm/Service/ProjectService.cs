@@ -48,9 +48,11 @@ public class ProjectService : IProjectService
         await _caller.PutAsync(requestUri, input);
     }
 
-    public async Task<List<ProjectModel>> GetUIAndMenusAsync()
+    public async Task<List<ProjectModel>> GetUIAndMenusAsync(string? clientId = null)
     {
-        var requestUri = $"{PARTY}GetUIAndMenus";
+        var requestUri = string.IsNullOrEmpty(clientId)
+            ? $"{PARTY}GetUIAndMenus"
+            : $"{PARTY}GetUIAndMenus?clientId={Uri.EscapeDataString(clientId)}";
         return await _caller.GetAsync<List<ProjectModel>>(requestUri) ?? new();
     }
 
