@@ -7,6 +7,8 @@ public interface ITeamService
 {
     Task<TeamDetailModel?> GetDetailAsync(Guid id);
 
+    Task<List<TeamSelectModel>> GetSelectAsync(string name);
+
     Task<List<TeamModel>> GetAllAsync(string environment);
 
     Task<List<TeamModel>> GetUserTeamsAsync();

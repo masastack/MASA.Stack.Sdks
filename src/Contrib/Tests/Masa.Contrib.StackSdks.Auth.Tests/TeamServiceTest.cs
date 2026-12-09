@@ -22,6 +22,42 @@ public class TeamServiceTest
     }
 
     [TestMethod]
+    public async Task TestGetSelectAsync()
+    {
+        var data = new List<TeamSelectModel>
+        {
+            new() { Id = Guid.NewGuid(), Name = "team", Avatar = "" }
+        };
+        string name = "test";
+        var requestUri = $"api/team/select";
+        var caller = new Mock<ICaller>();
+        caller.Setup(provider => provider.GetAsync<object, List<TeamSelectModel>>(requestUri, It.IsAny<object>(), default)).ReturnsAsync(data).Verifiable();
+        var userContext = new Mock<IUserContext>();
+        var teamService = new Mock<TeamService>(caller.Object, userContext.Object);
+        var result = await teamService.Object.GetSelectAsync(name);
+        caller.Verify(provider => provider.GetAsync<object, List<TeamSelectModel>>(requestUri, It.IsAny<object>(), default), Times.Once);
+        Assert.AreEqual(1, result.Count);
+        Assert.AreEqual("team", result[0].Name);
+    }
+
+    [TestMethod]
+    public async Task TestGetSelectAsyncShouldEscapeName()
+    {
+        object? sentData = null;
+        var requestUri = "api/team/select";
+        var caller = new Mock<ICaller>();
+        caller.Setup(provider => provider.GetAsync<object, List<TeamSelectModel>>(requestUri, It.IsAny<object>(), default))
+            .Callback<string?, object, CancellationToken>((_, data, _) => sentData = data)
+            .ReturnsAsync(new List<TeamSelectModel>());
+        var userContext = new Mock<IUserContext>();
+        var teamService = new TeamService(caller.Object, userContext.Object);
+        await teamService.GetSelectAsync("R&D #1+2 100%");
+        Assert.IsNotNull(sentData);
+        var sentName = sentData.GetType().GetProperty("name")?.GetValue(sentData) as string;
+        Assert.AreEqual("R%26D%20%231%2B2%20100%25", sentName);
+    }
+
+    [TestMethod]
     public async Task TestGetAllAsync()
     {
         var data = new List<TeamModel>();

@@ -9,6 +9,7 @@ public class AuthClient : IAuthClient
     {
         UserService = new UserService(caller, userContext, multilevelCacheClient);
         SubjectService = new SubjectService(caller);
+        DepartmentService = new DepartmentService(caller);
         TeamService = new TeamService(caller, userContext);
         ProjectService = new ProjectService(caller, userContext);
         PermissionService = new PermissionService(caller, userContext);
@@ -24,6 +25,8 @@ public class AuthClient : IAuthClient
     public IUserService UserService { get; }
 
     public ISubjectService SubjectService { get; }
+
+    public IDepartmentService DepartmentService { get; }
 
     public ITeamService TeamService { get; }
 

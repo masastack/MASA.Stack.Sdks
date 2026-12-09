@@ -9,6 +9,8 @@ public interface IAuthClient
 
     ISubjectService SubjectService { get; }
 
+    IDepartmentService DepartmentService { get; }
+
     ITeamService TeamService { get; }
 
     IPermissionService PermissionService { get; }
