@@ -31,6 +31,12 @@ public class TeamService : ITeamService
         return await _caller.GetAsync<List<TeamModel>>(requestUri) ?? new();
     }
 
+    public async Task<List<TeamSelectModel>> GetSelectAsync(string name)
+    {
+        var requestUri = $"{_party}select";
+        return await _caller.GetAsync<object, List<TeamSelectModel>>(requestUri, new { name = Uri.EscapeDataString(name) }) ?? new();
+    }
+
     public async Task<List<TeamModel>> GetAllAsync(string environment)
     {
         var requestUri = $"{_party}list?{IsolationConsts.ENVIRONMENT}={environment}";

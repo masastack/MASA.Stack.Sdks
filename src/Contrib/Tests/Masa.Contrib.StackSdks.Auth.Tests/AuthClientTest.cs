@@ -15,6 +15,7 @@ public class AuthClientTest
         var authClient = services.BuildServiceProvider().GetRequiredService<IAuthClient>();
 
         Assert.IsNotNull(authClient);
+        Assert.IsNotNull(authClient.DepartmentService);
     }
 
     [TestMethod]
