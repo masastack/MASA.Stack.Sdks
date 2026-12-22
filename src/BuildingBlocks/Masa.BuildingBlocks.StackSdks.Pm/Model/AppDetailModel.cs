@@ -23,6 +23,36 @@ public class AppDetailModel : ModelBase
 
     public string SwaggerUrl { get; set; } = "";
 
+    /// <summary>
+    /// 源码仓库地址。应用未配置时，自动使用所属项目的仓库地址
+    /// </summary>
+    public string RepositoryUrl { get; set; } = "";
+
+    /// <summary>
+    /// 源码分支。应用未配置时，自动使用所属项目的分支（项目默认 main）
+    /// </summary>
+    public string Branch { get; set; } = "main";
+
+    /// <summary>
+    /// <see cref="RepositoryUrl"/> 是否来自项目（应用自身未配置）
+    /// </summary>
+    public bool RepositoryUrlInherited { get; set; }
+
+    /// <summary>
+    /// <see cref="Branch"/> 是否来自项目（应用自身未配置）
+    /// </summary>
+    public bool BranchInherited { get; set; }
+
+    /// <summary>
+    /// 源码仓库中的项目名称
+    /// </summary>
+    public string SourceProjectName { get; set; } = "";
+
+    /// <summary>
+    /// 源码中使用的环境
+    /// </summary>
+    public string SourceEnvironment { get; set; } = "";
+
     public List<EnvironmentClusterModel> EnvironmentClusters { get; set; } = new();
 
     public List<Guid> ResponsibilityUserIds { get; set; } = new();
